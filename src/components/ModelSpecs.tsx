@@ -26,9 +26,9 @@ export const ModelSpecs: React.FC = () => {
     {
       id: 'runway',
       name: 'PASSARELA / RUNWAY',
-      tag: '"HIGH FASHION PASSARELA"',
-      photo: '/photos/hero-marcos.png',
-      recommendedFor: 'Paris, Milão & São Paulo Fashion Week. Porte esbelto, presença cênica de impacto e marcha profissional.',
+      tag: '"HAVAIANAS RUNWAY SHOW"',
+      photo: '/photos/HAVAIANAS+VINIJR_150.jpeg',
+      recommendedFor: 'Desfiles internacionais, Fashion Week & grandes marcas. Presença cênica de impacto e marcha profissional.',
       keySpecs: 'Manequim: 40 BR | Altura: 1.88m | Calçado: 42 BR | Tórax: 98cm',
     },
     {

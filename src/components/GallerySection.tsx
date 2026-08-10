@@ -14,6 +14,38 @@ export interface GalleryItem {
 export const galleryData: GalleryItem[] = [
   {
     id: '1',
+    src: '/photos/HAVAIANAS+VINIJR_150.jpeg',
+    title: 'Desfile Havaianas x Vini Jr — Passarela',
+    category: 'PASSARELA / RUNWAY',
+    client: 'Havaianas Official Runway',
+    year: '2026',
+  },
+  {
+    id: '2',
+    src: '/photos/HAVAIANAS+VINIJR_149.jpeg',
+    title: 'Desfile Havaianas — Fashion Show',
+    category: 'PASSARELA / RUNWAY',
+    client: 'Havaianas Official Runway',
+    year: '2026',
+  },
+  {
+    id: '3',
+    src: '/photos/HAVAIANAS+VINIJR_221.jpeg',
+    title: 'Desfile Havaianas — Highlight Shoot',
+    category: 'PASSARELA / RUNWAY',
+    client: 'Havaianas Official Runway',
+    year: '2026',
+  },
+  {
+    id: '4',
+    src: '/photos/marcos-terno.jpg.jpeg',
+    title: 'Alfaiataria Fina & Traje a Rigor',
+    category: 'TERNO & ALFAIATARIA',
+    client: 'Menswear Luxury',
+    year: '2026',
+  },
+  {
+    id: '5',
     src: '/photos/hero-marcos.png',
     title: 'High Fashion Editorial Cover',
     category: 'EDITORIAL',
@@ -21,15 +53,7 @@ export const galleryData: GalleryItem[] = [
     year: '2026',
   },
   {
-    id: '2',
-    src: '/photos/marcos-terno.jpg.jpeg',
-    title: 'Alfaiataria Fina & Traje a Rigor',
-    category: 'TERNO & SUITS',
-    client: 'Menswear Luxury',
-    year: '2026',
-  },
-  {
-    id: '3',
+    id: '6',
     src: '/photos/marcos-capacete1.jpeg',
     title: 'Concept Helmet & Streetwear Shoot 01',
     category: 'CONCEPT',
@@ -37,51 +61,27 @@ export const galleryData: GalleryItem[] = [
     year: '2026',
   },
   {
-    id: '4',
-    src: '/photos/marcos-capacete2.jpeg',
-    title: 'Concept Helmet & Streetwear Shoot 02',
-    category: 'CONCEPT',
-    client: 'Fashion Concept',
-    year: '2026',
-  },
-  {
-    id: '5',
-    src: '/photos/89c8aeb1-2267-471a-a0f7-c99d7f7c7dad.jpg',
-    title: 'High Fashion Portrait Campaign',
-    category: 'EDITORIAL',
-    client: 'Drive Book Collection',
-    year: '2026',
-  },
-  {
-    id: '6',
-    src: '/photos/3ecd5e9b-4e24-46b0-a4e9-9e94f34042b3.jpg',
-    title: 'Urban Menswear Fashion Shoot',
-    category: 'COMMERCIAL',
-    client: 'Drive Book Collection',
-    year: '2026',
-  },
-  {
     id: '7',
-    src: '/photos/hero-body.png',
-    title: 'Beachwear & Swimwear Lookbook',
-    category: 'BEACHWEAR',
-    client: 'Swimwear Campaign',
+    src: '/photos/HAVAIANAS+VINIJR_73.jpeg',
+    title: 'Desfile Havaianas — Runway Moment',
+    category: 'PASSARELA / RUNWAY',
+    client: 'Havaianas Official Runway',
     year: '2026',
   },
   {
     id: '8',
-    src: '/photos/8ef58646-b21f-493b-ad67-be689a9997f3.jpg',
-    title: 'Studio Lighting Portrait Shoot',
-    category: 'EDITORIAL',
-    client: 'Vogue Menswear',
+    src: '/photos/HAVAIANAS+VINIJR_76.jpeg',
+    title: 'Desfile Havaianas — Backstage & Catwalk',
+    category: 'PASSARELA / RUNWAY',
+    client: 'Havaianas Official Runway',
     year: '2026',
   },
   {
     id: '9',
-    src: '/photos/hero-full.png',
-    title: 'Composição de Ensaio Dual Portrait',
-    category: 'COMMERCIAL',
-    client: 'International Book',
+    src: '/photos/marcos-capacete2.jpeg',
+    title: 'Concept Helmet & Streetwear Shoot 02',
+    category: 'CONCEPT',
+    client: 'Fashion Concept',
     year: '2026',
   },
 ];
@@ -102,11 +102,11 @@ export const GallerySection: React.FC = () => {
   };
 
   return (
-    <section id="gallery" className="py-24 bg-white text-[#1A1A1A] border-b border-black/5">
+    <section id="gallery" className="py-24 bg-[#0D0D0E] text-white border-b border-white/10 select-none">
       <div className="max-w-5xl mx-auto px-6">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 pb-6 border-b border-black/10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 pb-6 border-b border-white/10">
           <div>
             <span className="text-[10px] font-mono tracking-[0.25em] text-[#FF3300] uppercase font-bold block mb-1">
               "SELECTED WORKS"
@@ -124,7 +124,7 @@ export const GallerySection: React.FC = () => {
           </button>
         </div>
 
-        {/* Bounded OFF-WHITE Style Photo Grid */}
+        {/* Photo Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {galleryData.map((item, index) => (
             <motion.div
@@ -132,7 +132,7 @@ export const GallerySection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.08 }}
               onClick={() => setSelectedIndex(index)}
               className="group cursor-pointer space-y-3 bg-white/5 p-4 rounded-3xl border border-white/10 hover:border-[#FF3300]/50 transition-all hover:shadow-2xl hover:shadow-[#FF3300]/10"
             >
@@ -140,7 +140,9 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={item.src}
                   alt={item.title}
-                  className="w-full h-full object-cover object-top filter contrast-[1.05] group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top filter contrast-[1.05] group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
@@ -148,7 +150,7 @@ export const GallerySection: React.FC = () => {
                 <span className="text-[10px] font-mono text-[#FF3300] uppercase font-bold tracking-widest block">
                   "{item.category}" • {item.year}
                 </span>
-                <h3 className="font-syne font-bold text-lg uppercase text-white group-hover:text-[#FF3300] transition-colors leading-tight">
+                <h3 className="font-syne font-bold text-base uppercase text-white group-hover:text-[#FF3300] transition-colors leading-tight">
                   {item.title}
                 </h3>
                 <span className="text-xs font-mono text-white/50 block">{item.client}</span>
