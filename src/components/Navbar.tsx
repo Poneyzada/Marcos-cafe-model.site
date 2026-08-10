@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           {/* Brand Logo OFF-WHITE style */}
           <a href="#" className="flex items-center gap-2 group">
             <span className="font-syne font-extrabold text-2xl sm:text-3xl tracking-tighter text-white group-hover:text-[#FF3300] transition-colors">
-              "MARCOS"
+              "MARCOS CAFÉ"
             </span>
             <span className="hidden sm:inline-block px-2.5 py-0.5 text-[9px] font-mono tracking-widest font-bold bg-[#FF3300]/15 text-[#FF3300] border border-[#FF3300]/30 rounded-full uppercase">
               MODEL BOOK

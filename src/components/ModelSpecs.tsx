@@ -21,15 +21,15 @@ export const ModelSpecs: React.FC = () => {
       tag: '"TAILORED SUITS & LUXURY"',
       photo: '/photos/marcos-terno.jpg.jpeg',
       recommendedFor: 'Desfiles de alfaiataria fina, campanhas de trajes a rigor, marcas de luxo e menswear internacional.',
-      keySpecs: 'Altura: 1.88m | Calçado: 42 | Tórax: 98cm',
+      keySpecs: 'Manequim: 40 BR | Altura: 1.88m | Calçado: 42 BR | Tórax: 98cm',
     },
     {
       id: 'runway',
       name: 'PASSARELA / RUNWAY',
       tag: '"HIGH FASHION PASSARELA"',
-      photo: '/photos/hero-face.png',
+      photo: '/photos/hero-marcos.png',
       recommendedFor: 'Paris, Milão & São Paulo Fashion Week. Porte esbelto, presença cênica de impacto e marcha profissional.',
-      keySpecs: 'Altura: 1.88m | Calçado: 42 | Tórax: 98cm',
+      keySpecs: 'Manequim: 40 BR | Altura: 1.88m | Calçado: 42 BR | Tórax: 98cm',
     },
     {
       id: 'editorial',
@@ -37,7 +37,7 @@ export const ModelSpecs: React.FC = () => {
       tag: '"MAGAZINE COVER & LOOKBOOK"',
       photo: '/photos/hero-full.png',
       recommendedFor: 'Ensaios fotográficos de moda masculina, capas de revista, catálogos digitais e fashion film.',
-      keySpecs: 'Olhos: Castanhos | Cabelo: Castanho | Versátil',
+      keySpecs: 'Manequim: 40 BR | Olhos: Castanhos | Cabelo: Castanho | Versátil',
     },
   ];
 
@@ -46,10 +46,10 @@ export const ModelSpecs: React.FC = () => {
   return (
     <section id="specs" className="py-28 bg-[#0D0D0E] text-white border-b border-white/10 relative overflow-hidden select-none">
       
-      {/* Giant Background Watermark Text "MARCOS // SPECS" */}
+      {/* Giant Background Watermark Text "MARCOS CAFÉ // SPECS" */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-        <span className="font-syne font-black text-[22vw] leading-none uppercase text-white/[0.03] tracking-tighter whitespace-nowrap">
-          MARCOS SPECS
+        <span className="font-syne font-black text-[20vw] leading-none uppercase text-white/[0.03] tracking-tighter whitespace-nowrap">
+          MARCOS CAFÉ
         </span>
       </div>
 
@@ -68,7 +68,7 @@ export const ModelSpecs: React.FC = () => {
           </div>
 
           <div className="text-right">
-            <span className="text-xs font-mono text-white/50 tracking-widest uppercase block">"OFFICIAL MODEL MEASUREMENTS"</span>
+            <span className="text-xs font-mono text-white/50 tracking-widest uppercase block">"MARCOS CAFÉ OFFICIAL MEASUREMENTS"</span>
             <span className="text-xs font-mono text-[#FF3300] font-bold tracking-widest uppercase">DISPONIBILIDADE 2026</span>
           </div>
         </div>
@@ -169,7 +169,17 @@ export const ModelSpecs: React.FC = () => {
             "MEDIDAS OFICIAIS // SPECIFICATION MATRIX"
           </span>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+            {/* Stat Card 1: Manequim */}
+            <div className="p-6 rounded-3xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
+              <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"MANEQUIM"</span>
+              <div className="font-syne font-black text-4xl sm:text-5xl text-white mt-2 group-hover:text-[#FF3300] transition-colors">
+                40<span className="text-base font-normal text-white/50 ml-1">BR</span>
+              </div>
+              <span className="text-xs font-mono text-white/40 mt-1 block">MEDIUM SIZE</span>
+            </div>
+
+            {/* Stat Card 2: Altura */}
             <div className="p-6 rounded-3xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"ALTURA"</span>
               <div className="font-syne font-black text-4xl sm:text-5xl text-white mt-2 group-hover:text-[#FF3300] transition-colors">
@@ -178,6 +188,7 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-xs font-mono text-white/40 mt-1 block">6'2" FEET</span>
             </div>
 
+            {/* Stat Card 3: Tórax */}
             <div className="p-6 rounded-3xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"TÓRAX"</span>
               <div className="font-syne font-black text-4xl sm:text-5xl text-white mt-2 group-hover:text-[#FF3300] transition-colors">
@@ -186,6 +197,7 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-xs font-mono text-white/40 mt-1 block">38.5" INCHES</span>
             </div>
 
+            {/* Stat Card 4: Cintura */}
             <div className="p-6 rounded-3xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CINTURA"</span>
               <div className="font-syne font-black text-4xl sm:text-5xl text-white mt-2 group-hover:text-[#FF3300] transition-colors">
@@ -194,6 +206,7 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-xs font-mono text-white/40 mt-1 block">30.7" INCHES</span>
             </div>
 
+            {/* Stat Card 5: Calçado */}
             <div className="p-6 rounded-3xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CALÇADO"</span>
               <div className="font-syne font-black text-4xl sm:text-5xl text-white mt-2 group-hover:text-[#FF3300] transition-colors">
