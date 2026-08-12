@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { LiquidMetalButton } from './ui/liquid-metal-button';
 
 interface HeroSectionProps {
   onOpenBooking: () => void;
@@ -10,7 +10,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
   return (
     <section id="hero" className="relative w-full min-h-[90vh] sm:min-h-screen bg-[#0D0D0E] text-white flex flex-col justify-between pt-24 sm:pt-32 pb-12 px-4 sm:px-12 overflow-hidden border-b border-white/10 select-none">
       
-      {/* Background Watermark Text - Fixed size & width so it NEVER clips "ARCOS CA" */}
+      {/* Background Watermark Text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
         <span className="font-syne font-black text-5xl sm:text-8xl md:text-9xl uppercase text-white/[0.04] tracking-widest text-center whitespace-nowrap px-4">
           MARCOS CAFÉ
@@ -79,13 +79,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="relative z-20 mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <button
+          <LiquidMetalButton
+            label="VER PORTFÓLIO & BOOKING"
+            width={240}
             onClick={onOpenBooking}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#FF3300] hover:bg-[#E02E00] text-white font-syne font-bold text-xs uppercase tracking-widest shadow-xl shadow-[#FF3300]/30 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5"
-          >
-            <span>VER PORTFÓLIO & BOOKING</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+          />
           
           <a
             href="#specs"

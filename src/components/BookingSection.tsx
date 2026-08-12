@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, MessageSquare, Mail, Building2, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, MapPin, Building2 } from 'lucide-react';
+import { LiquidMetalButton } from './ui/liquid-metal-button';
 
 interface BookingSectionProps {
   onCloseModal?: () => void;
@@ -15,52 +16,56 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
     message: '',
   });
 
-  // Dynamic Agency Data based on Selection
-  const agencyInfo = {
+  const agencyData = {
     rio: {
       name: '40 Graus Models — Sede Rio de Janeiro',
-      address: 'Av. das Américas, 500 – BL. 22D SL. 320 – Shopping Downtown – Barra da Tijuca, Rio de Janeiro/RJ – CEP: 22640-100',
-      phoneText: '+55 (21) 2537-9433 | (21) 3689-1841',
-      whatsappNum: '552125379433',
+      address: 'Av. das Américas, 500 – Shopping Downtown – Barra da Tijuca, RJ',
+      phone: '+55 (21) 2537-9433',
       email: 'rio@40grausmodels.com',
-      whatsappMsg: encodeURIComponent(
-        `Olá! Gostaria de consultar disponibilidade e booking para o modelo Marcos Café via 40 Graus Models (Sede Rio de Janeiro).`
-      ),
+      whatsappNum: '552125379433',
     },
     salvador: {
       name: '40 Graus Models — Unidade Salvador/BA',
-      address: 'Avenida Oceânica, 551 – sala 214 – Edf. Barra Center – Barra, Salvador/BA – CEP: 40140-900',
-      phoneText: '+55 (71) 3510-1792',
-      whatsappNum: '557135101792',
+      address: 'Avenida Oceânica, 551 – Edf. Barra Center – Barra, Salvador/BA',
+      phone: '+55 (71) 3510-1792',
       email: 'bahia@40grausmodels.com',
-      whatsappMsg: encodeURIComponent(
-        `Olá! Gostaria de consultar disponibilidade e booking para o modelo Marcos Café via 40 Graus Models (Unidade Salvador/BA).`
-      ),
+      whatsappNum: '557135101792',
     },
   };
 
-  const currentAgency = agencyInfo[selectedLocation];
+  const currentAgency = agencyData[selectedLocation];
 
-  // Handle Form Submission via Direct Email Link
-  const handleSubmit = (e: React.FormEvent) => {
+  // Submit via Email
+  const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
 
-    const emailSubject = encodeURIComponent(`Proposta de Booking - Modelo Marcos Café [${formData.jobType}]`);
-    const emailBody = encodeURIComponent(
+    const subject = encodeURIComponent(`Proposta de Booking - Modelo Marcos Café [${formData.jobType}]`);
+    const body = encodeURIComponent(
       `Agência Destino: ${currentAgency.name}\n` +
-      `Contratante / Produtor: ${formData.name}\n` +
-      `E-mail de Contato: ${formData.email}\n` +
+      `Contratante / Produtor: ${formData.name || 'Não informado'}\n` +
+      `E-mail de Contato: ${formData.email || 'Não informado'}\n` +
       `Tipo de Projeto: ${formData.jobType}\n\n` +
-      `Detalhes da Produção:\n${formData.message}`
+      `Detalhes da Produção:\n${formData.message || 'Sem detalhes informados'}`
     );
 
-    window.open(`mailto:${currentAgency.email}?subject=${emailSubject}&body=${emailBody}`, '_blank');
+    window.open(`mailto:${currentAgency.email}?subject=${subject}&body=${body}`, '_blank');
 
     setTimeout(() => {
       setSubmitted(false);
       if (onCloseModal) onCloseModal();
     }, 4000);
+  };
+
+  // Submit via WhatsApp
+  const handleWhatsAppSubmit = () => {
+    const text = encodeURIComponent(
+      `Olá! Gostaria de solicitar booking para o modelo Marcos Café via 40 Graus Models (${selectedLocation === 'rio' ? 'Rio de Janeiro' : 'Salvador'}).\n\n` +
+      `*Contratante:* ${formData.name || 'Consulta Direta'}\n` +
+      `*Projeto:* ${formData.jobType}\n` +
+      `*Detalhes:* ${formData.message || 'Aguardando informações'}`
+    );
+    window.open(`https://wa.me/${currentAgency.whatsappNum}?text=${text}`, '_blank');
   };
 
   return (
@@ -74,114 +79,75 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
             <span>MOTHER AGENCY: 40 GRAUS MODELS</span>
           </div>
           <h2 className="font-syne font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-white">
-            AGENCIAMENTO & BOOKING<span className="text-[#FF3300]">.</span>
+            SOLICITAR BOOKING<span className="text-[#FF3300]">.</span>
           </h2>
           <p className="text-xs font-mono text-white/60 tracking-wider uppercase">
-            SELECIONE A UNIDADE DA AGÊNCIA PARA CONTATO DIRETO
+            PREENCHA OS DADOS PARA CONTATO COM A AGÊNCIA
           </p>
         </div>
 
-        {/* Dynamic Location Selector Tabs */}
-        <div className="mb-8 max-w-lg mx-auto grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => setSelectedLocation('rio')}
-            className={`p-4 rounded-2xl font-syne font-bold text-xs uppercase tracking-wider transition-all border flex items-center justify-center gap-2 ${
-              selectedLocation === 'rio'
-                ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/30 scale-[1.02]'
-                : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
-            }`}
-          >
-            <MapPin className="w-4 h-4" />
-            <span>RIO DE JANEIRO (SEDE)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSelectedLocation('salvador')}
-            className={`p-4 rounded-2xl font-syne font-bold text-xs uppercase tracking-wider transition-all border flex items-center justify-center gap-2 ${
-              selectedLocation === 'salvador'
-                ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/30 scale-[1.02]'
-                : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
-            }`}
-          >
-            <MapPin className="w-4 h-4" />
-            <span>SALVADOR (BAHIA)</span>
-          </button>
-        </div>
-
-        {/* Selected Agency Information Card */}
-        <div className="mb-10 bg-[#141418] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4 text-left shadow-xl max-w-2xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
-            <div>
-              <span className="text-[10px] font-mono text-[#FF3300] uppercase font-bold tracking-widest block">"UNIDADE SELECIONADA"</span>
-              <h3 className="font-syne font-extrabold text-xl text-white uppercase">{currentAgency.name}</h3>
-            </div>
-            <span className="text-xs font-mono px-3 py-1 bg-white/5 rounded-full border border-white/10 text-white/70 w-fit">
-              40 GRAUS MODELS
-            </span>
-          </div>
-
-          <div className="space-y-2 text-xs font-mono text-white/70">
-            <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#FF3300] shrink-0 mt-0.5" />
-              <span>{currentAgency.address}</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#FF3300] shrink-0" />
-              <span className="text-white font-bold">{currentAgency.phoneText}</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#FF3300] shrink-0" />
-              <a href={`mailto:${currentAgency.email}`} className="text-[#FF3300] underline font-bold hover:opacity-80">
-                {currentAgency.email}
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Direct CTA Buttons for Selected Location */}
-          <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a
-              href={`https://wa.me/${currentAgency.whatsappNum}?text=${currentAgency.whatsappMsg}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp w-full font-syne uppercase text-xs tracking-widest shadow-lg flex items-center justify-center gap-2 py-3.5 rounded-xl"
+        {/* STEP 1: LOCATION SELECTOR PILLS */}
+        <div className="mb-8 max-w-xl mx-auto text-center">
+          <span className="text-xs font-mono text-white/40 uppercase tracking-widest block mb-4">
+            "PASSO 1: SELECIONE A UNIDADE DA AGÊNCIA"
+          </span>
+          
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSelectedLocation('rio')}
+              className={`px-6 py-3.5 rounded-full font-syne font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 border cursor-pointer ${
+                selectedLocation === 'rio'
+                  ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/35 scale-[1.03]'
+                  : 'bg-[#141418] text-white/60 border-white/15 hover:border-white/40 hover:text-white hover:bg-white/5'
+              }`}
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>WHATSAPP {selectedLocation === 'rio' ? 'RIO' : 'BAHIA'}</span>
-            </a>
+              <MapPin className="w-4 h-4" />
+              <span>RIO DE JANEIRO (SEDE)</span>
+            </button>
 
-            <a
-              href={`mailto:${currentAgency.email}?subject=${encodeURIComponent(`Consulta de Booking - Marcos Café`)}`}
-              className="btn-primary w-full font-syne uppercase text-xs tracking-widest shadow-lg flex items-center justify-center gap-2 py-3.5 rounded-xl !bg-white/10 hover:!bg-white/20 !text-white border border-white/20"
+            <button
+              type="button"
+              onClick={() => setSelectedLocation('salvador')}
+              className={`px-6 py-3.5 rounded-full font-syne font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 border cursor-pointer ${
+                selectedLocation === 'salvador'
+                  ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/35 scale-[1.03]'
+                  : 'bg-[#141418] text-white/60 border-white/15 hover:border-white/40 hover:text-white hover:bg-white/5'
+              }`}
             >
-              <Mail className="w-4 h-4 text-[#FF3300]" />
-              <span>ENVIAR E-MAIL DIRETO</span>
-            </a>
+              <MapPin className="w-4 h-4" />
+              <span>SALVADOR (BAHIA)</span>
+            </button>
           </div>
         </div>
 
-        {/* Detailed Proposal Form Container */}
+        {/* STEP 2: FORM CARD */}
         <div className="bg-[#141418] rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10 max-w-2xl mx-auto text-left">
           {submitted ? (
             <div className="text-center py-8 space-y-4">
               <CheckCircle2 className="w-12 h-12 text-[#FF3300] mx-auto" />
-              <h3 className="font-syne font-extrabold text-2xl uppercase text-white">"PROPOSTA REGISTRADA COM SUCESSO"</h3>
+              <h3 className="font-syne font-extrabold text-2xl uppercase text-white">"PROPOSTA ENVIADA COM SUCESSO"</h3>
               <p className="text-sm text-white/70 font-light">
-                Obrigado pelo contato! O seu aplicativo de e-mail foi aberto com os dados direcionados para a agência <strong className="text-white">{currentAgency.name}</strong>.
+                Obrigado! O seu aplicativo de e-mail foi aberto direcionado para a agência <strong className="text-white">{currentAgency.name}</strong>.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleEmailSubmit} className="space-y-6">
               
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#FF3300] font-bold text-center">
-                📌 REGISTRO DO MODELO MARCOS CAFÉ: <span className="text-white font-normal">[AGUARDANDO NÚMERO CÓDIGO]</span>
+              {/* Active Location Info Bar */}
+              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono gap-2">
+                <div className="flex items-center gap-2 text-white/80">
+                  <MapPin className="w-4 h-4 text-[#FF3300] shrink-0" />
+                  <span className="font-bold text-white">{currentAgency.name}</span>
+                </div>
+                <span className="text-white/50 text-[11px]">{currentAgency.address}</span>
               </div>
 
+              {/* Form Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="block text-[10px] font-mono text-white/60 uppercase font-bold tracking-wider">
-                    "NOME / AGÊNCIA CONTRATANTE"
+                    "SEU NOME / AGÊNCIA CONTRATANTE"
                   </label>
                   <input
                     type="text"
@@ -195,7 +161,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
 
                 <div className="space-y-2">
                   <label className="block text-[10px] font-mono text-white/60 uppercase font-bold tracking-wider">
-                    "E-MAIL PROFISSIONAL"
+                    "SEU E-MAIL PROFISSIONAL"
                   </label>
                   <input
                     type="email"
@@ -227,7 +193,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
 
               <div className="space-y-2">
                 <label className="block text-[10px] font-mono text-white/60 uppercase font-bold tracking-wider">
-                  "DETALHES DA PRODUÇÃO"
+                  "DETALHES DA PRODUÇÃO / DATAS"
                 </label>
                 <textarea
                   rows={4}
@@ -238,14 +204,33 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
                 />
               </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="btn-primary w-full font-syne uppercase text-xs tracking-widest shadow-xl shadow-[#FF3300]/25 flex items-center justify-center gap-2 py-4 rounded-xl"
-                >
-                  <span>ENVIAR PROPOSTA COMPLETA VIA E-MAIL</span>
-                  <Send className="w-4 h-4" />
-                </button>
+              {/* Model Registration Code Slot */}
+              <div className="text-[11px] font-mono text-white/40 text-center">
+                REGISTRO DO MODELO MARCOS CAFÉ: <span className="text-[#FF3300] font-bold">[AGUARDANDO NÚMERO CÓDIGO]</span>
+              </div>
+
+              {/* STEP 3: FINAL ACTION BUTTONS (RED FOR EMAIL, GREEN FOR WHATSAPP) */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                
+                {/* Button 1: Submit via Email */}
+                <LiquidMetalButton
+                  label="ENVIAR POR E-MAIL"
+                  width={240}
+                  variant="red"
+                  onClick={() => {
+                    const fakeEvent = { preventDefault: () => {} } as React.FormEvent;
+                    handleEmailSubmit(fakeEvent);
+                  }}
+                />
+
+                {/* Button 2: Submit via WhatsApp */}
+                <LiquidMetalButton
+                  label="ENVIAR VIA WHATSAPP"
+                  width={240}
+                  variant="green"
+                  onClick={handleWhatsAppSubmit}
+                />
+
               </div>
             </form>
           )}

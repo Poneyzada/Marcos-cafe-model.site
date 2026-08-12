@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { LiquidMetalButton } from './ui/liquid-metal-button';
 
 interface NavbarProps {
   onOpenBooking: () => void;
@@ -10,7 +11,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0D0D0E]/90 backdrop-blur-xl border-b border-white/10 py-4 transition-all">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0D0D0E]/90 backdrop-blur-xl border-b border-white/10 py-4 transition-all select-none">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between">
           
           {/* Brand Logo OFF-WHITE style */}
@@ -31,15 +32,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <a href="#contact" className="hover:text-[#FF3300] transition-colors py-1">"CONTATO"</a>
           </nav>
 
-          {/* Action Button */}
+          {/* Action Button: LiquidMetalButton */}
           <div className="hidden md:flex items-center gap-4">
-            <button
+            <LiquidMetalButton
+              label="BOOKING DIRETO"
+              width={160}
               onClick={onOpenBooking}
-              className="px-5 py-2.5 rounded-full bg-[#FF3300] hover:bg-[#E02E00] text-white font-syne font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#FF3300]/25 transition-all flex items-center gap-1.5 transform hover:-translate-y-0.5"
-            >
-              <span>BOOKING DIRETO</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
+            />
           </div>
 
           {/* Mobile Hamburger Toggle */}
@@ -55,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#0D0D0E]/98 backdrop-blur-2xl md:hidden flex flex-col justify-between p-8 pt-28 animate-fadeIn">
+        <div className="fixed inset-0 z-40 bg-[#0D0D0E]/98 backdrop-blur-2xl md:hidden flex flex-col justify-between p-8 pt-28 animate-fadeIn select-none">
           <div className="space-y-6">
             <span className="text-[10px] font-mono tracking-widest text-[#FF3300] uppercase font-bold">"OFFICIAL PORTFOLIO"</span>
             <nav className="flex flex-col gap-6 font-syne font-extrabold text-3xl uppercase text-white">
@@ -72,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 setMobileMenuOpen(false);
                 onOpenBooking();
               }}
-              className="w-full py-4 rounded-xl bg-[#FF3300] text-white font-syne font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-[#FF3300]/30"
+              className="w-full py-4 rounded-full bg-[#FF3300] text-white font-syne font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-[#FF3300]/30"
             >
               <span>SOLICITAR BOOKING</span>
               <ArrowUpRight className="w-4 h-4" />

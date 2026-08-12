@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Check, SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
+import { LiquidMetalButton } from './ui/liquid-metal-button';
 
 interface ProfileCategory {
   id: string;
@@ -46,7 +47,7 @@ export const ModelSpecs: React.FC = () => {
   return (
     <section id="specs" className="py-20 sm:py-28 bg-[#0D0D0E] text-white border-b border-white/10 relative overflow-hidden select-none">
       
-      {/* Background Watermark Text - Fixed size & padding so it NEVER clips */}
+      {/* Background Watermark Text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
         <span className="font-syne font-black text-5xl sm:text-8xl md:text-9xl uppercase text-white/[0.03] tracking-widest text-center whitespace-nowrap px-4">
           MARCOS CAFÉ
@@ -73,27 +74,24 @@ export const ModelSpecs: React.FC = () => {
           </div>
         </div>
 
-        {/* PROFILE CATEGORY SELECTOR */}
+        {/* CATEGORY SELECTOR TABS (SELECTED = RED SOLID, UNSELECTED = CLEAN DARK WITH BORDER) */}
         <div className="mb-10">
-          <span className="text-xs font-mono text-white/40 uppercase tracking-widest block mb-3 text-left">
+          <span className="text-xs font-mono text-white/40 uppercase tracking-widest block mb-4 text-left">
             "SELECIONE O TIPO DE PRODUÇÃO DESEJADA PARA CONSULTAR DESTAQUES:"
           </span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {categories.map(cat => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`p-4 rounded-2xl text-left font-syne font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-between border ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/30'
-                    : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <span>{cat.name}</span>
-                {selectedCategory === cat.id && <Check className="w-4 h-4 text-white" />}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-3 justify-start">
+            {categories.map(cat => {
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <LiquidMetalButton
+                  key={cat.id}
+                  label={cat.name}
+                  variant={isSelected ? "red" : "outline"}
+                  onClick={() => setSelectedCategory(cat.id)}
+                />
+              );
+            })}
           </div>
         </div>
 
@@ -145,10 +143,12 @@ export const ModelSpecs: React.FC = () => {
               <div className="pt-2">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FF3300] hover:bg-[#E02E00] text-white font-syne font-bold text-xs uppercase tracking-widest shadow-xl shadow-[#FF3300]/30 transition-all"
+                  className="inline-flex items-center gap-2"
                 >
-                  <span>SOLICITAR ORÇAMENTO DESTE PERFIL</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <LiquidMetalButton
+                    label="SOLICITAR ORÇAMENTO DESTE PERFIL"
+                    variant="red"
+                  />
                 </a>
               </div>
             </div>
@@ -162,7 +162,6 @@ export const ModelSpecs: React.FC = () => {
           </span>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
-            {/* Card 1: Manequim */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"MANEQUIM"</span>
               <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
@@ -171,7 +170,6 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-[10px] font-mono text-white/40 mt-1 block">MEDIUM SIZE</span>
             </div>
 
-            {/* Card 2: Altura */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"ALTURA"</span>
               <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
@@ -180,7 +178,6 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-[10px] font-mono text-white/40 mt-1 block">6'2" FEET</span>
             </div>
 
-            {/* Card 3: Tórax */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"TÓRAX"</span>
               <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
@@ -189,7 +186,6 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-[10px] font-mono text-white/40 mt-1 block">38.5" INCHES</span>
             </div>
 
-            {/* Card 4: Cintura */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CINTURA"</span>
               <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
@@ -198,7 +194,6 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-[10px] font-mono text-white/40 mt-1 block">30.7" INCHES</span>
             </div>
 
-            {/* Card 5: Calçado */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group col-span-2 sm:col-span-1">
               <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CALÇADO"</span>
               <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
