@@ -86,38 +86,26 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
           </p>
         </div>
 
-        {/* STEP 1: LOCATION SELECTOR PILLS */}
+        {/* STEP 1: SELECT LOCATION (WITH LIQUID METAL SHADER BUTTONS) */}
         <div className="mb-8 max-w-xl mx-auto text-center">
           <span className="text-xs font-mono text-white/40 uppercase tracking-widest block mb-4">
             "PASSO 1: SELECIONE A UNIDADE DA AGÊNCIA"
           </span>
           
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <LiquidMetalButton
+              label="📍 RIO DE JANEIRO (SEDE)"
+              width={230}
+              variant={selectedLocation === 'rio' ? 'red' : 'outline'}
               onClick={() => setSelectedLocation('rio')}
-              className={`px-6 py-3.5 rounded-full font-syne font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 border cursor-pointer ${
-                selectedLocation === 'rio'
-                  ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/35 scale-[1.03]'
-                  : 'bg-[#141418] text-white/60 border-white/15 hover:border-white/40 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              <span>RIO DE JANEIRO (SEDE)</span>
-            </button>
+            />
 
-            <button
-              type="button"
+            <LiquidMetalButton
+              label="📍 SALVADOR (BAHIA)"
+              width={230}
+              variant={selectedLocation === 'salvador' ? 'red' : 'outline'}
               onClick={() => setSelectedLocation('salvador')}
-              className={`px-6 py-3.5 rounded-full font-syne font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 border cursor-pointer ${
-                selectedLocation === 'salvador'
-                  ? 'bg-[#FF3300] text-white border-[#FF3300] shadow-xl shadow-[#FF3300]/35 scale-[1.03]'
-                  : 'bg-[#141418] text-white/60 border-white/15 hover:border-white/40 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              <span>SALVADOR (BAHIA)</span>
-            </button>
+            />
           </div>
         </div>
 
@@ -209,7 +197,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
                 REGISTRO DO MODELO MARCOS CAFÉ: <span className="text-[#FF3300] font-bold">[AGUARDANDO NÚMERO CÓDIGO]</span>
               </div>
 
-              {/* STEP 3: FINAL ACTION BUTTONS (RED FOR EMAIL, GREEN FOR WHATSAPP) */}
+              {/* STEP 3: FINAL ACTION BUTTONS */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
                 
                 {/* Button 1: Submit via Email */}
