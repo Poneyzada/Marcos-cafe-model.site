@@ -71,8 +71,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
         </div>
 
         <div className="w-full max-w-4xl pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono text-white/60 gap-2">
-          <div>ALTURA 1.88M • MANEQUIM 40 • TÓRAX 98CM • CINTURA 78CM • CALÇADO 42 BR</div>
-          <div className="text-[#FF3300] font-bold">"DISPONIBILIDADE NACIONAL & INTERNACIONAL"</div>
+          <div>ALTURA 1.88M • MANEQUIM 40 • TÓRAX 98CM • CINTURA 78CM • CALÇADO 42 BR • <span className="text-white font-bold">DRT 0022307/RS</span></div>
+          <div className="text-[#FF3300] font-bold">"MODELO BAIANO • DISPONIBILIDADE NACIONAL & INTERNACIONAL"</div>
         </div>
       </div>
 

@@ -194,12 +194,12 @@ export const ModelSpecs: React.FC = () => {
               <span className="text-[10px] font-mono text-white/40 mt-1 block">30.7" INCHES</span>
             </div>
 
-            <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group col-span-2 sm:col-span-1">
-              <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CALÇADO"</span>
-              <div className="font-syne font-black text-3xl sm:text-5xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
+            <div className="p-4 sm:p-6 rounded-2xl bg-[#141418] border border-white/10 hover:border-[#FF3300]/50 transition-all text-left group">
+              <span className="text-[10px] font-mono text-[#FF3300] font-bold uppercase tracking-widest block">"CALÇADO & DRT"</span>
+              <div className="font-syne font-black text-2xl sm:text-4xl text-white mt-1 group-hover:text-[#FF3300] transition-colors">
                 42<span className="text-xs font-normal text-white/50 ml-1">BR</span>
               </div>
-              <span className="text-[10px] font-mono text-white/40 mt-1 block">10 US SIZE</span>
+              <span className="text-[10px] font-mono text-white/50 mt-1 block">DRT: 0022307/RS • BAIANO</span>
             </div>
           </div>
         </div>

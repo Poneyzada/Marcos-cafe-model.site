@@ -192,9 +192,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onCloseModal }) 
                 />
               </div>
 
-              {/* Model Registration Code Slot */}
-              <div className="text-[11px] font-mono text-white/40 text-center">
-                REGISTRO DO MODELO MARCOS CAFÉ: <span className="text-[#FF3300] font-bold">[AGUARDANDO NÚMERO CÓDIGO]</span>
+              {/* Model Registration Code */}
+              <div className="text-[11px] font-mono text-white/70 text-center bg-white/5 py-2 rounded-xl border border-white/10">
+                📌 REGISTRO PROFISSIONAL (DRT): <span className="text-[#FF3300] font-bold">DRT 0022307/RS</span> • MODELO BAIANO
               </div>
 
               {/* STEP 3: FINAL ACTION BUTTONS */}
