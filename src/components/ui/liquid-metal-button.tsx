@@ -54,20 +54,22 @@ export function LiquidMetalButton({
     }
   }, [viewMode, width, label]);
 
-  // Variant styling for shader shifts & background gradients
+  // Variant styling for continuous animated gradient border & inner bg
   const variantConfig = useMemo(() => {
     if (variant === "green") {
       return {
         innerBg: "linear-gradient(180deg, #1fa851 0%, #0d6e32 100%)",
-        borderColor: "rgba(37, 211, 102, 0.5)",
+        borderGradient: "linear-gradient(90deg, #25D366, #128C7E, #25D366)",
         shiftRed: 0.1,
         shiftBlue: 0.8,
         textColor: "#FFFFFF",
       };
     } else if (variant === "outline") {
       return {
-        innerBg: "linear-gradient(180deg, #18181c 0%, #09090b 100%)",
-        borderColor: isHovered ? "rgba(255, 255, 255, 0.5)" : "rgba(255, 255, 255, 0.2)",
+        innerBg: "linear-gradient(180deg, #141418 0%, #09090b 100%)",
+        borderGradient: isHovered
+          ? "linear-gradient(90deg, rgba(255,51,0,0.8), rgba(255,255,255,0.8), rgba(255,51,0,0.8))"
+          : "linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1), rgba(255,255,255,0.3))",
         shiftRed: 0.3,
         shiftBlue: 0.3,
         textColor: isHovered ? "#FFFFFF" : "rgba(255, 255, 255, 0.75)",
@@ -75,8 +77,8 @@ export function LiquidMetalButton({
     } else {
       // Red Default
       return {
-        innerBg: "linear-gradient(180deg, #e62e00 0%, #991f00 100%)",
-        borderColor: "rgba(255, 51, 0, 0.6)",
+        innerBg: "linear-gradient(180deg, #FF3300 0%, #991f00 100%)",
+        borderGradient: "linear-gradient(90deg, #FF3300, #FF6633, #FF3300)",
         shiftRed: 0.9,
         shiftBlue: 0.2,
         textColor: "#FFFFFF",
@@ -122,6 +124,7 @@ export function LiquidMetalButton({
             shaderMount.current = null;
           }
 
+          // Initialized with 1.0 initial speed so it never delays!
           shaderMount.current = new ShaderMount(
             shaderRef.current,
             liquidMetalFragmentShader,
@@ -139,7 +142,7 @@ export function LiquidMetalButton({
               u_offsetY: -0.1,
             },
             undefined,
-            0.6,
+            1.0,
           );
         }
       } catch (error) {
@@ -163,23 +166,23 @@ export function LiquidMetalButton({
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    shaderMount.current?.setSpeed?.(1.2);
+    shaderMount.current?.setSpeed?.(1.5);
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
     setIsPressed(false);
-    shaderMount.current?.setSpeed?.(0.6);
+    shaderMount.current?.setSpeed?.(1.0);
   };
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (shaderMount.current?.setSpeed) {
-      shaderMount.current.setSpeed(2.4);
+      shaderMount.current.setSpeed(2.5);
       setTimeout(() => {
         if (isHovered) {
-          shaderMount.current?.setSpeed?.(1.2);
+          shaderMount.current?.setSpeed?.(1.5);
         } else {
-          shaderMount.current?.setSpeed?.(0.6);
+          shaderMount.current?.setSpeed?.(1.0);
         }
       }, 300);
     }
@@ -301,7 +304,7 @@ export function LiquidMetalButton({
             />
           </div>
 
-          {/* Shader Canvas Outer Pill */}
+          {/* Continuous Animated Border Pill */}
           <div
             style={{
               position: "absolute",
@@ -317,17 +320,18 @@ export function LiquidMetalButton({
             }}
           >
             <div
+              className="liquid-border-animated"
               style={{
                 height: `${dimensions.height}px`,
                 width: `${dimensions.width}px`,
                 borderRadius: "100px",
-                border: `1px solid ${variantConfig.borderColor}`,
+                background: variantConfig.borderGradient,
+                padding: "1.5px",
                 boxShadow: isHovered
                   ? "0px 8px 16px 0px rgba(0, 0, 0, 0.4)"
                   : "0px 4px 8px 0px rgba(0, 0, 0, 0.25)",
                 transition:
                   "all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s ease, height 0.4s ease",
-                background: "transparent",
                 overflow: "hidden",
                 position: "relative",
               }}
