@@ -54,12 +54,15 @@ export function LiquidMetalButton({
     }
   }, [viewMode, width, label]);
 
-  // Variant styling for continuous animated gradient border & inner bg
+  // Variant styling for clean luxury borders & colors
   const variantConfig = useMemo(() => {
     if (variant === "green") {
       return {
-        innerBg: "linear-gradient(180deg, #1fa851 0%, #0d6e32 100%)",
-        borderGradient: "linear-gradient(90deg, #25D366, #128C7E, #25D366)",
+        innerBg: "linear-gradient(180deg, #25D366 0%, #128C7E 100%)",
+        borderColor: isHovered ? "rgba(37, 211, 102, 0.9)" : "rgba(37, 211, 102, 0.6)",
+        boxShadow: isHovered
+          ? "0 0 20px rgba(37, 211, 102, 0.4), 0 4px 12px rgba(0,0,0,0.3)"
+          : "0 0 10px rgba(37, 211, 102, 0.2), 0 2px 6px rgba(0,0,0,0.2)",
         shiftRed: 0.1,
         shiftBlue: 0.8,
         textColor: "#FFFFFF",
@@ -67,9 +70,10 @@ export function LiquidMetalButton({
     } else if (variant === "outline") {
       return {
         innerBg: "linear-gradient(180deg, #141418 0%, #09090b 100%)",
-        borderGradient: isHovered
-          ? "linear-gradient(90deg, rgba(255,51,0,0.8), rgba(255,255,255,0.8), rgba(255,51,0,0.8))"
-          : "linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1), rgba(255,255,255,0.3))",
+        borderColor: isHovered ? "rgba(255, 255, 255, 0.6)" : "rgba(255, 255, 255, 0.25)",
+        boxShadow: isHovered
+          ? "0 0 16px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0,0,0,0.4)"
+          : "0 2px 6px rgba(0,0,0,0.25)",
         shiftRed: 0.3,
         shiftBlue: 0.3,
         textColor: isHovered ? "#FFFFFF" : "rgba(255, 255, 255, 0.75)",
@@ -78,7 +82,10 @@ export function LiquidMetalButton({
       // Red Default
       return {
         innerBg: "linear-gradient(180deg, #FF3300 0%, #991f00 100%)",
-        borderGradient: "linear-gradient(90deg, #FF3300, #FF6633, #FF3300)",
+        borderColor: isHovered ? "rgba(255, 51, 0, 0.9)" : "rgba(255, 51, 0, 0.6)",
+        boxShadow: isHovered
+          ? "0 0 20px rgba(255, 51, 0, 0.45), 0 4px 12px rgba(0,0,0,0.3)"
+          : "0 0 10px rgba(255, 51, 0, 0.2), 0 2px 6px rgba(0,0,0,0.2)",
         shiftRed: 0.9,
         shiftBlue: 0.2,
         textColor: "#FFFFFF",
@@ -124,7 +131,6 @@ export function LiquidMetalButton({
             shaderMount.current = null;
           }
 
-          // Initialized with 1.0 initial speed so it never delays!
           shaderMount.current = new ShaderMount(
             shaderRef.current,
             liquidMetalFragmentShader,
@@ -304,7 +310,7 @@ export function LiquidMetalButton({
             />
           </div>
 
-          {/* Continuous Animated Border Pill */}
+          {/* Outer Border Pill */}
           <div
             style={{
               position: "absolute",
@@ -320,18 +326,14 @@ export function LiquidMetalButton({
             }}
           >
             <div
-              className="liquid-border-animated"
               style={{
                 height: `${dimensions.height}px`,
                 width: `${dimensions.width}px`,
                 borderRadius: "100px",
-                background: variantConfig.borderGradient,
-                padding: "1.5px",
-                boxShadow: isHovered
-                  ? "0px 8px 16px 0px rgba(0, 0, 0, 0.4)"
-                  : "0px 4px 8px 0px rgba(0, 0, 0, 0.25)",
+                border: `1.5px solid ${variantConfig.borderColor}`,
+                boxShadow: variantConfig.boxShadow,
                 transition:
-                  "all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s ease, height 0.4s ease",
+                  "all 0.4s ease",
                 overflow: "hidden",
                 position: "relative",
               }}
