@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { HeroScrub } from './ui/hero-scrub';
 import { LiquidMetalButton } from './ui/liquid-metal-button';
 
 interface HeroSectionProps {
@@ -7,81 +7,58 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
+  // Marcos Café High Resolution Photo Array for GSAP Scrubbing
+  const marcosPhotos = [
+    '/photos/hero-marcos.png',
+    '/photos/hero-full.png',
+    '/photos/marcos-terno.jpg.jpeg',
+    '/photos/HAVAIANAS+VINIJR_150.jpeg',
+    '/photos/HAVAIANAS+VINIJR_148.jpeg',
+    '/photos/HAVAIANAS+VINIJR_149.jpeg',
+    '/photos/HAVAIANAS+VINIJR_151.jpeg',
+    '/photos/HAVAIANAS+VINIJR_152.jpeg',
+  ];
+
+  const getFrameUrl = (index: number) => {
+    return marcosPhotos[index % marcosPhotos.length];
+  };
+
   return (
-    <section id="hero" className="relative w-full min-h-[90vh] sm:min-h-screen bg-[#0D0D0E] text-white flex flex-col justify-between pt-24 sm:pt-32 pb-12 px-4 sm:px-12 overflow-hidden border-b border-white/10 select-none">
+    <section id="hero" className="relative w-full bg-[#0D0D0E] text-white select-none">
       
-      {/* Background Watermark Text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
-        <span className="font-syne font-black text-5xl sm:text-8xl md:text-9xl uppercase text-white/[0.04] tracking-widest text-center whitespace-nowrap px-4">
-          MARCOS CAFÉ
-        </span>
-      </div>
-
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-[#FF3300]/12 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Top Editorial Text Headers */}
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-2 text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-white/60 z-10">
+      {/* Top Floating Info Bar - Positioned cleanly below Navbar */}
+      <div className="absolute top-24 left-0 right-0 z-30 max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-white/70 pointer-events-auto">
         <div>
-          <a href="#specs" className="text-[#FF3300] underline hover:opacity-80 font-bold block mb-0.5">
+          <a href="#specs" className="text-[#FF3300] underline font-bold hover:opacity-80 block mb-0.5">
             "FICHA TÉCNICA // PERFIL"
           </a>
           <span>MODELO DE ALTA MODA & PASSARELA INTERNACIONAL</span>
         </div>
         <div className="hidden md:block md:text-right">
-          <a href="#contact" className="text-[#FF3300] underline hover:opacity-80 font-bold block mb-0.5">
+          <a href="#contact" className="text-[#FF3300] underline font-bold hover:opacity-80 block mb-0.5">
             "SOLICITAR BOOKING DIRETO"
           </a>
           <span>DISPONIBILIDADE NACIONAL & INTERNACIONAL 2026</span>
         </div>
       </div>
 
-      {/* Main Hero Section */}
-      <div className="relative max-w-5xl w-full mx-auto my-auto py-6 sm:py-10 flex flex-col items-center justify-center text-center z-10">
-        
-        {/* Layer 1: Brand Title MARCOS CAFÉ */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative w-full select-none z-0"
-        >
-          <h1 className="font-serif-luxury font-bold text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-tight text-[#FF3300] uppercase drop-shadow-[0_0_30px_rgba(255,51,0,0.25)]">
-            MARCOS CAFÉ
-          </h1>
-        </motion.div>
+      {/* GSAP CINEMATIC HERO SCRUB COMPONENT */}
+      <HeroScrub
+        frameCount={marcosPhotos.length}
+        frameUrl={getFrameUrl}
+        titleTop="MARCOS"
+        titleBottom="CAFÉ"
+        accentHex="#FF3300"
+        defaultAspect={3 / 4}
+      />
 
-        {/* Layer 2: Centered Model Cutout Photo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative mt-4 sm:-mt-8 z-10 w-56 sm:w-72 md:w-80 aspect-[3/4] shadow-2xl rounded-3xl overflow-hidden border border-white/20 group"
-        >
-          <img
-            src="/photos/hero-marcos.png"
-            alt="Marcos Café Model Editorial"
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover object-top filter contrast-[1.05] group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4 text-left text-white">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FF3300] font-bold block">"HIGH FASHION"</span>
-            <span className="font-syne font-bold text-base sm:text-lg text-white uppercase">EDITORIAL DE MODA 2026</span>
-          </div>
-        </motion.div>
-
-        {/* Layer 3: Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative z-20 mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
+      {/* Bottom Action Bar & Stats Matrix Overlay - Clean position below title */}
+      <div className="relative z-30 pt-4 pb-20 px-6 max-w-5xl mx-auto flex flex-col items-center justify-center text-center space-y-6">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <LiquidMetalButton
             label="VER PORTFÓLIO & BOOKING"
             width={240}
+            variant="red"
             onClick={onOpenBooking}
           />
           
@@ -91,14 +68,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
           >
             "CONFERIR MEDIDAS & PERFIL"
           </a>
-        </motion.div>
+        </div>
+
+        <div className="w-full max-w-4xl pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono text-white/60 gap-2">
+          <div>ALTURA 1.88M • MANEQUIM 40 • TÓRAX 98CM • CINTURA 78CM • CALÇADO 42 BR</div>
+          <div className="text-[#FF3300] font-bold">"DISPONIBILIDADE NACIONAL & INTERNACIONAL"</div>
+        </div>
       </div>
 
-      {/* Bottom Footer Info Line */}
-      <div className="max-w-7xl w-full mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono text-white/50 gap-2 z-10">
-        <div>ALTURA 1.88M • MANEQUIM 40 • TÓRAX 98CM • CINTURA 78CM • CALÇADO 42 BR</div>
-        <div className="text-[#FF3300] font-bold">"DISPONIBILIDADE NACIONAL & INTERNACIONAL"</div>
-      </div>
     </section>
   );
 };
